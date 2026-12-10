@@ -25,13 +25,17 @@ resource "azurerm_virtual_network" "hub" {
 
   subnet {
     # The firewall subnet name is reserved by Azure and must match exactly.
+    # Prefixes are carved from hub_address_space instead of being hard
+    # coded, so overriding that variable does not leave the subnets
+    # outside the VNet range. With the default 10.0.0.0/16 these still
+    # come out as 10.0.0.0/26 and 10.0.1.0/24.
     name             = "AzureFirewallSubnet"
-    address_prefixes = ["10.0.0.0/26"]
+    address_prefixes = [cidrsubnet(var.hub_address_space[0], 10, 0)]
   }
 
   subnet {
     name             = "snet-management"
-    address_prefixes = ["10.0.1.0/24"]
+    address_prefixes = [cidrsubnet(var.hub_address_space[0], 8, 1)]
   }
 }
 
@@ -111,7 +115,7 @@ resource "azurerm_virtual_network" "spoke_app" {
 
   subnet {
     name             = "snet-workload"
-    address_prefixes = ["10.1.0.0/24"]
+    address_prefixes = [cidrsubnet(var.spoke_app_address_space[0], 8, 0)]
   }
 }
 
@@ -124,7 +128,7 @@ resource "azurerm_virtual_network" "spoke_data" {
 
   subnet {
     name             = "snet-workload"
-    address_prefixes = ["10.2.0.0/24"]
+    address_prefixes = [cidrsubnet(var.spoke_data_address_space[0], 8, 0)]
   }
 }
 

@@ -66,6 +66,7 @@ The firewall bills hourly, so destroy the deployment when you are done testing. 
 
 ## Notes
 
+- Subnet prefixes are carved from the VNet address space variables with `cidrsubnet`, so changing `hub_address_space`, `spoke_app_address_space`, or `spoke_data_address_space` moves the subnets with it. With the defaults they still land on 10.0.0.0/26, 10.0.1.0/24, 10.1.0.0/24, and 10.2.0.0/24.
 - The firewall subnet name `AzureFirewallSubnet` is reserved by Azure and must match exactly.
 - Peering is created in both directions. The hub side allows forwarded traffic so spoke-to-spoke traffic can pass through the firewall.
 - This is a reference layout. For production, add a VPN or ExpressRoute gateway in the hub, Azure Bastion for admin access, and firewall logging to Log Analytics.
